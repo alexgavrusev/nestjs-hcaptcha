@@ -46,6 +46,7 @@ describe("VerifyCaptcha e2e", () => {
   it("should return 403 when no hCaptcha token is provided", async () => {
     await request(app.getHttpServer()).post("/users/register").send({}).expect(403).expect({
       message: "Forbidden",
+      error: "Forbidden",
       statusCode: 403,
     });
   });
@@ -67,6 +68,7 @@ describe("VerifyCaptcha e2e", () => {
       .expect(403)
       .expect({
         message: "Forbidden",
+        error: "Forbidden",
         statusCode: 403,
       });
   });
